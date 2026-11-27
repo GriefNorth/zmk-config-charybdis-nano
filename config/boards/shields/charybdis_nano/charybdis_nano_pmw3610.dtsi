@@ -43,16 +43,25 @@
         swap-xy;
         invert-x;
         invert-y;
-        force-awake;
     };
 };
 
 / {
+    input_processors {
+        zip_xy_block: zip_xy_block {
+            compatible = "zmk,input-processor-behaviors";
+            #input-processor-cells = <0>;
+            type = <INPUT_EV_REL>;
+            codes = <INPUT_REL_X INPUT_REL_Y>;
+            bindings = <&none &none>;
+        };
+    };
+
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        // cursor blocked unless MOUSE layer (hold A) is active
-        input-processors = <&zip_xy_scaler 0 1>;
+        // drop motion unless MOUSE (hold A) / SCROLL (hold A+G) is active
+        input-processors = <&zip_xy_block>;
 
         scroller {
             layers = <7>;
